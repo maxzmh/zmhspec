@@ -3,7 +3,15 @@
     "allow": [
       "Bash(openspec new:*)",
       "Bash(openspec status:*)",
-      "Bash(openspec instructions:*)"
+      "Bash(openspec instructions:*)",
+      "Bash(brew install:*)",
+      "Bash(mvn:*)",
+      "Bash(ls:*)",
+      "Bash(brew list:*)",
+      "Bash(pkill:*)",
+      "Bash(curl:*)",
+      "Read(//tmp/**)",
+      "Bash(mkdir:*)"
     ]
   }
 }
