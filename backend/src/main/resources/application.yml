@@ -51,3 +51,5 @@ app:
     refresh-token-expiration: 604800000 # 7 days
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:3000}
+  cookie:
+    secure: ${COOKIE_SECURE:false}

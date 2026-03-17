@@ -58,6 +58,32 @@ public class OAuthService {
         return oauthAccountRepository.save(oauthAccount);
     }
 
+    @Transactional
+    public void unlinkOAuthAccount(User user, String provider) {
+        OAuthAccount account = oauthAccountRepository.findByProviderAndProviderUserId(provider,
+                user.getOauthAccounts().stream()
+                        .filter(oa -> oa.getProvider().equals(provider))
+                        .map(OAuthAccount::getProviderUserId)
+                        .findFirst()
+                        .orElseThrow(() -> new IllegalArgumentException("未关联该" + provider + "账号"))
+        ).orElseThrow(() -> new IllegalArgumentException("未关联该" + provider + "账号"));
+
+        // Check: must retain at least one login method
+        boolean hasPassword = user.getPasswordHash() != null;
+        long oauthCount = user.getOauthAccounts().size();
+
+        if (!hasPassword && oauthCount <= 1) {
+            throw new IllegalArgumentException("请先设置密码再解绑，否则将无法登录");
+        }
+
+        if (hasPassword && oauthCount <= 0) {
+            throw new IllegalArgumentException("至少保留一种登录方式");
+        }
+
+        oauthAccountRepository.delete(account);
+        user.getOauthAccounts().removeIf(oa -> oa.getProvider().equals(provider));
+    }
+
     private User createOrLinkUser(String provider, String providerUserId, String email,
                                    String username, String accessToken) {
         // Try to find existing user by email

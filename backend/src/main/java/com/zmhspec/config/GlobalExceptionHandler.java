@@ -1,6 +1,7 @@
 package com.zmhspec.config;
 
 import com.zmhspec.dto.ApiResponse;
+import com.zmhspec.service.AccountDeletedException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -20,6 +21,12 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Void>> handleIllegalState(IllegalStateException e) {
         return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
                 .body(ApiResponse.error(e.getMessage()));
+    }
+
+    @ExceptionHandler(AccountDeletedException.class)
+    public ResponseEntity<ApiResponse<Long>> handleAccountDeleted(AccountDeletedException e) {
+        return ResponseEntity.status(HttpStatus.GONE)
+                .body(new ApiResponse<>(false, e.getMessage(), e.getUserId()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

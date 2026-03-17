@@ -197,6 +197,16 @@ public class OAuthController {
         return ResponseEntity.ok(ApiResponse.success("OAuth账号关联成功"));
     }
 
+    // --- Unlink OAuth account ---
+
+    @DeleteMapping("/{provider}")
+    public ResponseEntity<ApiResponse<Void>> unlinkOAuthAccount(
+            @AuthenticationPrincipal User currentUser,
+            @PathVariable String provider) {
+        oAuthService.unlinkOAuthAccount(currentUser, provider);
+        return ResponseEntity.ok(ApiResponse.success("OAuth账号解绑成功"));
+    }
+
     private String getBaseUrl() {
         return "http://localhost:8080";
     }
